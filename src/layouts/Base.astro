@@ -1,0 +1,22 @@
+---
+import "../styles/global.css";
+const { titulo = "Portfólio de Design Gráfico" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <title>{titulo}</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body class="mx-auto max-w-5xl px-6 py-10">
+        <slot />
+    </body>
+</html>

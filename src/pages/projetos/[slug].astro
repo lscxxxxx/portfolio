@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+    const projetos = (await getCollection("projetos")).sort(
+        (a, b) => a.data.ordem - b.data.ordem,
+    );
+    return projetos.map((p, i) => ({
+        params: { slug: p.id },
+        props: {
+            projeto: p,
+            anterior: projetos[i - 1],
+            proximo: projetos[i + 1],
+        },
+    }));
+}
+
+const { projeto, anterior, proximo } = Astro.props;
+const { Content } = await render(projeto);
+const d = projeto.data;
+---
+
+<Base titulo={d.titulo}>
+    <a href="/" class="font-mono text-sm">
+        ← voltar
+    </a>
+    <p class="font-mono text-sm mt-8">
+        {d.tipo} · {d.formato}
+    </p>
+    <h1 class="font-display text-5xl font-bold mt-2">{d.titulo}</h1>
+
+    <Image src={d.imagemFinal} alt={d.titulo} class="mt-8 w-full" />
+
+    <section class="grid md:grid-cols-2 gap-10 mt-12">
+        <div>
+            <h2 class="font-mono text-sm uppercase">Premissa</h2>
+            <p class="mt-3">{d.premissa}</p>
+        </div>
+        <div>
+            <h2 class="font-mono text-sm uppercase">Justificativa</h2>
+            <div class="mt-3 space-y-3">
+                <Content />
+            </div>
+        </div>
+    </section>
+
+    {d.principios.length > 0 && (
+        <ul class="flex flex-wrap gap-2 mt-8">
+            {d.principios.map((p) => (
+                <li class="border border-tinta px-3 py-1 font-mono text-xs">
+                    {p}
+                </li>
+            ))}
+        </ul>
+    )}
+
+    {d.processo.length > 0 && (
+        <section class="mt-12">
+            <h2 class="font-mono text-sm uppercase">Processo</h2>
+            <div class="grid sm:grid-cols-2 gap-4 mt-3">
+                {d.processo.map((img) => (
+                    <Image src={img} alt="Etapa do processo" />
+                ))}
+            </div>
+        </section>
+    )}
+
+    <nav class="flex justify-between mt-16 font-mono text-sm">
+        {anterior ? (
+            <a href={`/projetos/${anterior.id}`}>← {anterior.data.titulo}</a>
+        ) : (
+            <span />
+        )}
+        {proximo ? (
+            <a href={`/projetos/${proximo.id}`}>{proximo.data.titulo} →</a>
+        ) : (
+            <span />
+        )}
+    </nav>
+</Base>
