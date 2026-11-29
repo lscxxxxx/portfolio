@@ -1,16 +1,74 @@
 ---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+
+const todos = (await getCollection("projetos")).sort(
+    (a, b) => a.data.ordem - b.data.ordem,
+);
+const ads = todos.filter((p) => p.data.tipo === "AD");
+const foruns = todos.filter((p) => p.data.tipo === "Fórum");
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base titulo="Portfólio de Design Gráfico · Lucas Batista Nunes">
+    <header class="border-b border-tinta pb-10">
+        <p class="font-mono text-sm">Portfólio · Design Gráfico</p>
+        <h1 class="font-display text-5xl md:text-7xl font-bold mt-3">
+            Lucas Batista Nunes
+        </h1>
+        <p class="mt-4 max-w-xl">
+            Trabalhos da disciplina de Design Gráfico: flyer, pôster,
+            infográfico e painel semântico, cada um com premissa e
+            justificativa.
+        </p>
+    </header>
+
+    <section class="mt-12">
+        <h2 class="font-mono text-sm uppercase">Atividades de design</h2>
+        <div class="grid sm:grid-cols-2 gap-8 mt-6">
+            {ads.map((p) => (
+                <a href={`/projetos/${p.id}`} class="group block">
+                    {p.data.imagemFinal && (
+                        <Image
+                            src={p.data.imagemFinal}
+                            alt={p.data.titulo}
+                            class="aspect-[4/3] w-full object-cover object-top bg-neutro"
+                        />
+                    )}
+                    <p class="font-mono text-xs mt-3">{p.data.formato}</p>
+                    <h3 class="font-display text-2xl font-bold mt-1 group-hover:text-acento">
+                        {p.data.titulo}
+                    </h3>
+                    <p class="mt-1 text-sm">{p.data.resumo}</p>
+                </a>
+            ))}
+        </div>
+    </section>
+
+    {foruns.length > 0 && (
+        <section class="mt-16">
+            <h2 class="font-mono text-sm uppercase">Fóruns</h2>
+            <ul class="mt-6 divide-y divide-tinta border-y border-tinta">
+                {foruns.map((p) => (
+                    <li>
+                        <a
+                            href={`/projetos/${p.id}`}
+                            class="flex justify-between gap-6 py-4 hover:text-acento"
+                        >
+                            <span class="font-display text-xl font-bold">
+                                {p.data.titulo}
+                            </span>
+                            <span class="text-sm self-center">
+                                {p.data.resumo}
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    )}
+
+    <footer class="mt-20 border-t border-tinta pt-6 font-mono text-xs">
+        Feito com Astro e Tailwind · Design Gráfico
+    </footer>
+</Base>

@@ -10,9 +10,10 @@ const projetos = defineCollection({
             formato: z.string(),            // ex: "A5 · Impresso"
             ordem: z.number(),
             resumo: z.string(),
-            premissa: z.string(),
+            premissa: z.string().optional(),
+            links: z.array(z.object({ rotulo: z.string(), url: z.string().url() })).default([]),
             principios: z.array(z.string()).default([]),
-            imagemFinal: image(),
+            imagemFinal: image().optional(),
             processo: z.array(image()).default([]),
             pdf: z.string().optional(),     // caminho em /public, para download
         }),
