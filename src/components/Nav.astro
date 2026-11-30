@@ -1,11 +1,7 @@
 ---
-import { getCollection } from "astro:content";
 import Icone from "./Icone.astro";
 import { url } from "../utils/url";
 import { site } from "../data/site";
-import { rotular } from "../utils/atividades";
-
-const itens = rotular(await getCollection("projetos"));
 
 const norm = (s: string) => s.replace(/\/$/, "") || "/";
 const atual = norm(Astro.url.pathname);
@@ -43,33 +39,12 @@ const principais = [
                         href={url(i.caminho)}
                         aria-current={i.ativo ? "page" : undefined}
                         class:list={[
-                            "flex items-center gap-2 border-l-4 py-1 pl-3",
+                            "flex items-center gap-2 border-l-4 py-2 pl-3",
                             i.ativo ? "border-acento font-semibold" : "border-transparent hover:border-neutro",
                         ]}
                     >
                         <Icone nome={i.icone} size={16} />
                         {i.rotulo}
-                    </a>
-                </li>
-            ))}
-        </ul>
-    </nav>
-
-    <nav aria-label="Atividades">
-        <p class="font-mono text-xs uppercase mb-2">Atividades</p>
-        <ul class="space-y-2 text-sm">
-            {itens.map(({ projeto: p, rotulo }) => (
-                <li>
-                    <a
-                        href={url(`projetos/${p.id}`)}
-                        aria-current={igual(`projetos/${p.id}`) ? "page" : undefined}
-                        class:list={[
-                            "flex gap-2",
-                            igual(`projetos/${p.id}`) && "font-semibold underline",
-                        ]}
-                    >
-                        <span class="shrink-0 pt-0.5 font-mono text-xs">{rotulo}</span>
-                        <span>{p.data.titulo}</span>
                     </a>
                 </li>
             ))}

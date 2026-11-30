@@ -5,6 +5,7 @@ export const site = {
     instituicao: "IFC Camboriú",
     email: "lucas.batistanunes7@gmail.com",
     linkedin: "https://www.linkedin.com/in/lucas-batista-nunes-417345162/",
+    github: "https://github.com/lscxxxxx",
     curriculo: "curriculo.pdf", // arquivo em public/ ou link completo (https://...)
     formulario: "https://formspree.io/f/xxxxxxxx",
     redes: [

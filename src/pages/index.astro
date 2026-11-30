@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
 import { site } from "../data/site";
 import { url } from "../utils/url";
 import { rotular } from "../utils/atividades";
@@ -54,6 +55,11 @@ const tiles: Record<string, { caixa: string; pos: string }> = {
                     alt=""
                     class={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${tiles[p.id]?.pos ?? ""}`}
                 />
+                <span class="pointer-events-none absolute inset-0 flex items-center justify-center bg-tinta/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none">
+                    <span class="inline-flex items-center gap-2 border border-papel px-4 py-2 font-mono text-sm text-papel">
+                        Ver trabalho <Icone nome="proximo" size={16} />
+                    </span>
+                </span>
                 <span class="absolute inset-x-0 bottom-0 bg-tinta/90 px-3 py-2 font-mono text-xs text-papel">
                     <span class="block opacity-80">
                         {rotulo} · {p.data.formato}

@@ -2,7 +2,7 @@
 titulo: "Estilos e movimentos que influenciaram o design gráfico"
 tipo: "AD"
 formato: "Infográfico · Linha do tempo vertical"
-ordem: 3
+ordem: 1
 resumo: "Sete movimentos, do fim do século XIX aos anos 1990, em uma linha do tempo."
 premissa: "Criar um infográfico, combinação de texto e imagem que resume informações com forte apelo visual, a partir de um tema da lista. Escolhi o tema 6, os estilos e movimentos artísticos que influenciaram o design gráfico. O foco da atividade é coletar e organizar informação, usar imagens que resumam conceitos e comunicar o conteúdo com imagem e texto."
 principios: ["Repetição", "Alinhamento", "Contraste", "Proximidade"]

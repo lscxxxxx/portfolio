@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icone from "../components/Icone.astro";
 import { site } from "../data/site";
@@ -7,6 +9,16 @@ import { url } from "../utils/url";
 const curriculo = site.curriculo.startsWith("http")
     ? site.curriculo
     : url(site.curriculo);
+
+// foto opcional: src/assets/foto.(jpg|jpeg|png|webp)
+const fotos = import.meta.glob<ImageMetadata>(
+    "../assets/foto.{jpg,jpeg,png,webp}",
+    { eager: true, import: "default" },
+);
+const foto = Object.values(fotos)[0];
+
+const botaoSecundario =
+    "inline-flex items-center gap-2 border border-tinta px-6 py-3 font-mono text-sm hover:bg-neutro";
 ---
 
 <Base titulo={`Sobre · ${site.nome}`}>
@@ -15,13 +27,22 @@ const curriculo = site.curriculo.startsWith("http")
     <div class="mt-10 grid gap-10 md:grid-cols-3">
         <div class="space-y-4 md:col-span-2">
             <p>
-                Sou {site.nome}, desenvolvedor e estudante de {site.curso} no {site.instituicao}. Atuo com design gráfico, UX/UI e desenvolvimento.
+                Sou {site.nome}, desenvolvedor e estudante de {site.curso} no
+                {site.instituicao}. Atuo com design gráfico, UX/UI e
+                desenvolvimento.
             </p>
             <p>
-                Este portfólio reúne os trabalhos da disciplina de Design Gráfico: um infográfico, um painel semântico, um pôster informativo e um flyer, além das análises dos fóruns. Cada trabalho traz a premissa e a justificativa das escolhas de design.
+                Este portfólio reúne os trabalhos da disciplina de Design
+                Gráfico: um infográfico, um painel semântico, um pôster
+                informativo e um flyer, além das análises dos fóruns. Cada
+                trabalho traz a premissa e a justificativa das escolhas de
+                design.
             </p>
             <p>
-                Como desenvolvedor, preferi construir o portfólio em código, com Astro e Tailwind, em vez de usar um construtor de sites. Assim, grade, tipografia e cor também fazem parte do projeto. A identidade visual usa a paleta e as fontes definidas no painel
+                Como desenvolvedor, preferi construir o portfólio em código, com
+                Astro e Tailwind, em vez de usar um construtor de sites. Assim,
+                grade, tipografia e cor também fazem parte do projeto. A
+                identidade visual usa a paleta e as fontes definidas no painel
                 semântico da marca Traço &amp; Código.
             </p>
 
@@ -39,35 +60,61 @@ const curriculo = site.curriculo.startsWith("http")
                         href={site.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-2 border border-tinta px-6 py-3 font-mono text-sm hover:bg-tinta hover:text-papel"
+                        class={botaoSecundario}
                     >
                         <Icone nome="linkedin" size={16} /> LinkedIn
+                    </a>
+                )}
+                {site.github && (
+                    <a
+                        href={site.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class={botaoSecundario}
+                    >
+                        <Icone nome="github" size={16} /> GitHub
                     </a>
                 )}
             </div>
         </div>
 
-        <aside class="h-fit border border-tinta p-5 font-mono text-sm">
-            <dl class="space-y-3">
-                <div>
-                    <dt class="text-xs uppercase">Curso</dt>
-                    <dd>{site.curso}</dd>
-                </div>
-                <div>
-                    <dt class="text-xs uppercase">Instituição</dt>
-                    <dd>{site.instituicao}</dd>
-                </div>
-                <div>
-                    <dt class="text-xs uppercase">Disciplina</dt>
-                    <dd>Design Gráfico</dd>
-                </div>
-            </dl>
-            <a
-                href={url("contato")}
-                class="mt-5 inline-flex items-center gap-2 underline"
-            >
-                Entrar em contato <Icone nome="proximo" size={14} />
-            </a>
-        </aside>
+        <div class="h-fit space-y-6">
+            <div class="aspect-[4/5] w-full max-w-xs overflow-hidden border border-tinta bg-neutro">
+                {foto ? (
+                    <Image
+                        src={foto}
+                        alt={`Foto de ${site.nome}`}
+                        class="h-full w-full object-cover"
+                    />
+                ) : (
+                    <div class="grid h-full place-items-center">
+                        <Icone nome="sobre" size={48} />
+                    </div>
+                )}
+            </div>
+
+            <aside class="border border-tinta p-5 font-mono text-sm">
+                <dl class="space-y-3">
+                    <div>
+                        <dt class="text-xs uppercase">Curso</dt>
+                        <dd>{site.curso}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs uppercase">Instituição</dt>
+                        <dd>{site.instituicao}</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs uppercase">Disciplina</dt>
+                        <dd>Design Gráfico</dd>
+                    </div>
+                </dl>
+                <a
+                    href={url("contato")}
+                    class="mt-5 inline-flex items-center gap-2 underline"
+                >
+                    Entrar em contato <Icone nome="proximo" size={14} />
+                </a>
+            </aside>
+        </div>
     </div>
 </Base>

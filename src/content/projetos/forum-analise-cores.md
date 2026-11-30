@@ -6,6 +6,28 @@ ordem: 7
 resumo: "Duas marcas, duas composições complementares aproximadas: amarelo e azul no BB, azul e laranja na Caixa."
 premissa: "Analisar um produto de design com forte exploração de cores: identificar o esquema (monocromático, análogo, complementar etc.) numa roda de cores, entregar um PDF com a roda e um print da peça e explicar a relação com a psicologia das cores e aspectos culturais. Analisei os logotipos do Banco do Brasil e da Caixa."
 pdf: "/pdfs/analise-cores-produto-design.pdf"
+figuras:
+  - imagens:
+      - src: "../../assets/projetos/forum3-bb-logos.png"
+        alt: "Logomarca do Banco do Brasil em azul sobre amarelo, amarelo sobre azul e versão horizontal azul sobre branco"
+        legenda: "Logomarca do Banco do Brasil"
+      - src: "../../assets/projetos/forum3-bb-roda.png"
+        alt: "Roda de cores com o amarelo a 60° e o azul a 232°, 172° entre as duas cores"
+        legenda: "Roda de cores: 172° entre as cores"
+    paleta:
+      - { nome: "Amarelo", hex: "#FCFC30" }
+      - { nome: "Azul", hex: "#465EFF" }
+  - imagens:
+      - src: "../../assets/projetos/forum3-caixa-logos.png"
+        alt: "Logomarca da Caixa nas versões positiva, azul e laranja sobre branco, e negativa, branco e laranja sobre azul"
+        legenda: "Logomarca da Caixa"
+      - src: "../../assets/projetos/forum3-caixa-roda.png"
+        alt: "Roda de cores com o azul a 228° e o laranja a 30°, 162° entre as duas cores"
+        legenda: "Roda de cores: 162° entre as cores"
+    paleta:
+      - { nome: "Azul", hex: "#0033FF" }
+      - { nome: "Laranja", hex: "#FF8A16" }
+      - { nome: "Branco", hex: "#FFFFFF" }
 links:
   - rotulo: "Manual da marca Banco do Brasil"
     url: "https://www.bb.com.br/docs/portal/dimac/Manual-da-Marca-Banco-do-Brasil.pdf"

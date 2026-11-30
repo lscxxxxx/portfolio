@@ -2,7 +2,7 @@
 titulo: "Flyer IFMaker"
 tipo: "AD"
 formato: "A5 · Impresso"
-ordem: 1
+ordem: 6
 resumo: "Divulgação do novo laboratório IFMaker, do Campus Camboriú."
 premissa: "Criar um flyer A5 de divulgação do lançamento do Laboratório IFMaker (IFC Campus Camboriú), voltado à comunidade acadêmica. O cliente pediu uma estética DIY / Cultura Maker (learning by doing), com verde e vermelho presentes sem predominar, respeitando o manual da logo. A escolha do conteúdo e das imagens ficou por conta do designer."
 principios: ["Proximidade", "Alinhamento", "Repetição", "Contraste", "Forma", "Espaço"]

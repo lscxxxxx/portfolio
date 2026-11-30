@@ -17,6 +17,29 @@ const projetos = defineCollection({
             processo: z.array(image()).default([]),
             pdf: z.string().optional(),     // caminho em /public, para download
             downloads: z.array(z.object({ rotulo: z.string(), arquivo: z.string() })).default([]),
+            figuras: z
+                .array(
+                    z.object({
+                        imagens: z
+                            .array(
+                                z.object({
+                                    src: image(),
+                                    alt: z.string(),
+                                    legenda: z.string().optional(),
+                                }),
+                            )
+                            .default([]),
+                        paleta: z
+                            .array(
+                                z.object({
+                                    nome: z.string(),
+                                    hex: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+                                }),
+                            )
+                            .default([]),
+                    }),
+                )
+                .default([]),
         }),
 });
 

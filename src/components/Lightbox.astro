@@ -1,0 +1,99 @@
+---
+import { X } from "@lucide/astro";
+---
+
+<dialog
+    id="lightbox"
+    aria-label="Imagem ampliada"
+    class="m-auto w-[min(96vw,1200px)] max-w-none bg-papel text-tinta backdrop:bg-tinta/80"
+>
+    <div class="flex items-center justify-between gap-4 border-b border-tinta px-4 py-2 font-mono text-xs">
+        <span id="lightbox-legenda" class="truncate"></span>
+        <button
+            type="button"
+            id="lightbox-fechar"
+            class="inline-flex items-center gap-1 underline"
+        >
+            <X size={14} aria-hidden="true" /> Fechar
+        </button>
+    </div>
+    <div class="max-h-[78vh] overflow-auto bg-neutro/40">
+        <img
+            id="lightbox-img"
+            alt=""
+            class="mx-auto block h-auto max-w-full"
+            style="cursor: zoom-in"
+        />
+    </div>
+    <p class="border-t border-tinta px-4 py-2 font-mono text-xs">
+        Clique na imagem para ampliar ou reduzir. Esc fecha.
+    </p>
+</dialog>
+
+<script>
+    const dlg = document.querySelector<HTMLDialogElement>("#lightbox");
+    const img = document.querySelector<HTMLImageElement>("#lightbox-img");
+    const legenda = document.querySelector<HTMLElement>("#lightbox-legenda");
+    const fechar =
+        document.querySelector<HTMLButtonElement>("#lightbox-fechar");
+
+    const lupa =
+        '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>';
+
+    function ajustar(ampliado: boolean) {
+        if (!img) return;
+        img.dataset.ampliado = String(ampliado);
+        img.style.maxWidth = ampliado ? "none" : "100%";
+        img.style.width = ampliado ? "200%" : "";
+        img.style.cursor = ampliado ? "zoom-out" : "zoom-in";
+    }
+
+    function abrir(src: string, alt: string) {
+        if (!dlg || !img || !legenda) return;
+        img.src = src;
+        img.alt = alt;
+        legenda.textContent = alt;
+        ajustar(false);
+        dlg.showModal();
+    }
+
+    img?.addEventListener("click", () =>
+        ajustar(img.dataset.ampliado !== "true"),
+    );
+    fechar?.addEventListener("click", () => dlg?.close());
+    dlg?.addEventListener("click", (e) => {
+        if (e.target === dlg) dlg.close();
+    });
+
+    // imagem principal da página (botão criado no [slug].astro)
+    document
+        .querySelectorAll<HTMLButtonElement>("button[data-zoom]")
+        .forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const i = btn.querySelector("img");
+                if (i) abrir(i.currentSrc || i.src, i.alt);
+            });
+        });
+
+    // imagens dentro do texto (fóruns)
+    document
+        .querySelectorAll<HTMLImageElement>(".conteudo img")
+        .forEach((i) => {
+            const botao = document.createElement("button");
+            botao.type = "button";
+            botao.className = "relative inline-block max-w-full align-top";
+            botao.style.cursor = "zoom-in";
+            botao.setAttribute("aria-label", `Ampliar imagem: ${i.alt}`);
+
+            const selo = document.createElement("span");
+            selo.className =
+                "pointer-events-none absolute bottom-2 right-2 grid h-9 w-9 place-items-center bg-tinta text-papel";
+            selo.innerHTML = lupa;
+
+            i.replaceWith(botao);
+            botao.append(i, selo);
+            botao.addEventListener("click", () =>
+                abrir(i.currentSrc || i.src, i.alt),
+            );
+        });
+</script>

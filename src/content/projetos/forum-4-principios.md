@@ -2,10 +2,27 @@
 titulo: "Fórum: os 4 princípios em 4 peças"
 tipo: "Fórum"
 formato: "Fórum · Análise de peças reais"
-ordem: 5
+ordem: 2
 resumo: "Contraste, alinhamento, repetição e proximidade em um outdoor, um flyer, um infográfico e uma capa de revista."
 premissa: "Pesquisar produtos de design e escolher quatro diferentes para analisar a aplicação dos 4 princípios básicos (proximidade, alinhamento, repetição e contraste), com análise crítica e sem ficar no \"achei bonitinho\". Cada peça acompanha um print ou link."
 principios: ["Proximidade", "Alinhamento", "Repetição", "Contraste"]
+figuras:
+  - imagens:
+      - src: "../../assets/projetos/forum1-outdoor-mcdonalds.jpg"
+        alt: "Outdoor do McDonald's em Amarante, com a frase AMARantinas, com muito gosto! sobre fundo amarelo"
+        legenda: "Outdoor McDonald's, Amarante (Portugal)"
+  - imagens:
+      - src: "../../assets/projetos/forum1-flyer-indie-week.jpg"
+        alt: "Flyer do festival Indie Week, com tarjas coloridas diagonais e a programação de sete dias"
+        legenda: "Flyer Indie Week (template de banco de imagens)"
+  - imagens:
+      - src: "../../assets/projetos/forum1-infografico-byd.png"
+        alt: "Infográfico da BYD sobre o custo dos carros elétricos, com tabela de consumo e cartões de vantagens"
+        legenda: "Infográfico BYD (G1)"
+  - imagens:
+      - src: "../../assets/projetos/forum1-capa-piaui.png"
+        alt: "Capa da revista piauí 237, com ilustração sobre vidro rachado em fundo azul-acinzentado"
+        legenda: "Capa da piauí, edição 237"
 links:
   - rotulo: "Outdoor McDonald's, Amarante"
     url: "https://pt.linkedin.com/posts/in%C3%AAsteixeira_hoje-vi-o-outdoor-do-novo-mcdonalds-que-activity-7406466989919055874-ksza"
