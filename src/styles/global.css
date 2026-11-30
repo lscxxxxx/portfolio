@@ -20,3 +20,4 @@ body {
 .conteudo li + li { margin-top: 0.5rem; }
 .conteudo a { text-decoration: underline; }
 .conteudo h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-top: 2rem; }
+.conteudo img { height: auto; max-width: 100%; margin-top: 1rem; }

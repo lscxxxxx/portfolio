@@ -1,41 +1,54 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render, getCollection } from "astro:content";
+import { rotular } from "../../utils/atividades";
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
+import Icone from "../../components/Icone.astro";
+import { url } from "../../utils/url";
 
 export async function getStaticPaths() {
-    const projetos = (await getCollection("projetos")).sort(
-        (a, b) => a.data.ordem - b.data.ordem,
-    );
-    return projetos.map((p, i) => ({
-        params: { slug: p.id },
+    const itens = rotular(await getCollection("projetos"));
+    return itens.map(({ projeto, rotulo }, i) => ({
+        params: { slug: projeto.id },
         props: {
-            projeto: p,
-            anterior: projetos[i - 1],
-            proximo: projetos[i + 1],
+            projeto,
+            rotulo,
+            anterior: itens[i - 1]?.projeto,
+            proximo: itens[i + 1]?.projeto,
         },
     }));
 }
 
-const { projeto, anterior, proximo } = Astro.props;
+const { projeto, rotulo, anterior, proximo } = Astro.props;
 const { Content } = await render(projeto);
 const d = projeto.data;
+const arquivos = [
+    ...(d.pdf ? [{ rotulo: "Baixar PDF", arquivo: d.pdf }] : []),
+    ...d.downloads,
+];
+const retrato = d.imagemFinal
+    ? d.imagemFinal.height > d.imagemFinal.width
+    : false;
+const classeImagem = `mx-auto mt-8 h-auto w-full ${retrato ? "max-w-xl" : ""}`;
 ---
 
-<Base titulo={d.titulo}>
-    <a href="/" class="font-mono text-sm">
-        ← voltar
+<Base titulo={`${d.titulo} · Portfólio`} descricao={d.resumo}>
+    <a href={url("atividades")} class="font-mono text-sm underline">
+        ← atividades
     </a>
-    <p class="font-mono text-sm mt-8">
-        {d.tipo} · {d.formato}
+
+    <p class="mt-8 font-mono text-sm">
+        {rotulo} · {d.formato}
     </p>
-    <h1 class="font-display text-5xl font-bold mt-2">{d.titulo}</h1>
+    <h1 class="font-display mt-2 text-3xl font-bold break-words md:text-5xl">
+        {d.titulo}
+    </h1>
 
     {d.imagemFinal && (
-        <Image src={d.imagemFinal} alt={d.titulo} class="mt-8 w-full" />
+        <Image src={d.imagemFinal} alt={d.titulo} class={classeImagem} />
     )}
 
-    <section class={`grid gap-10 mt-12 ${d.premissa ? "md:grid-cols-2" : ""}`}>
+    <section class={`mt-12 grid gap-10 ${d.premissa ? "md:grid-cols-2" : ""}`}>
         {d.premissa && (
             <div>
                 <h2 class="font-mono text-sm uppercase">Premissa</h2>
@@ -53,7 +66,7 @@ const d = projeto.data;
     </section>
 
     {d.principios.length > 0 && (
-        <ul class="flex flex-wrap gap-2 mt-8">
+        <ul class="mt-8 flex flex-wrap gap-2">
             {d.principios.map((p) => (
                 <li class="border border-tinta px-3 py-1 font-mono text-xs">
                     {p}
@@ -62,21 +75,25 @@ const d = projeto.data;
         </ul>
     )}
 
-    {(d.pdf || d.links.length > 0) && (
-        <section class="mt-8 flex flex-wrap gap-6 font-mono text-sm">
-            {d.pdf && (
-                <a href={d.pdf} download class="underline">
-                    Baixar PDF
+    {(arquivos.length > 0 || d.links.length > 0) && (
+        <section class="mt-8 flex flex-wrap gap-x-6 gap-y-3 font-mono text-sm">
+            {arquivos.map((a) => (
+                <a
+                    href={url(a.arquivo)}
+                    download
+                    class="inline-flex items-center gap-2 underline"
+                >
+                    <Icone nome="download" size={16} /> {a.rotulo}
                 </a>
-            )}
+            ))}
             {d.links.map((l) => (
                 <a
                     href={l.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="underline"
+                    class="inline-flex items-center gap-2 underline"
                 >
-                    {l.rotulo} ↗
+                    <Icone nome="externo" size={16} /> {l.rotulo}
                 </a>
             ))}
         </section>
@@ -85,7 +102,7 @@ const d = projeto.data;
     {d.processo.length > 0 && (
         <section class="mt-12">
             <h2 class="font-mono text-sm uppercase">Processo</h2>
-            <div class="grid sm:grid-cols-2 gap-4 mt-3">
+            <div class="mt-3 grid gap-4 sm:grid-cols-2">
                 {d.processo.map((img) => (
                     <Image src={img} alt="Etapa do processo" />
                 ))}
@@ -93,14 +110,16 @@ const d = projeto.data;
         </section>
     )}
 
-    <nav class="flex justify-between mt-16 font-mono text-sm">
+    <nav class="mt-16 flex flex-col gap-4 font-mono text-sm sm:flex-row sm:justify-between">
         {anterior ? (
-            <a href={`/projetos/${anterior.id}`}>← {anterior.data.titulo}</a>
+            <a href={url(`projetos/${anterior.id}`)}>
+                ← {anterior.data.titulo}
+            </a>
         ) : (
             <span />
         )}
         {proximo ? (
-            <a href={`/projetos/${proximo.id}`}>{proximo.data.titulo} →</a>
+            <a href={url(`projetos/${proximo.id}`)}>{proximo.data.titulo} →</a>
         ) : (
             <span />
         )}

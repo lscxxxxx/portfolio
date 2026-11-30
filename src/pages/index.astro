@@ -2,73 +2,73 @@
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+import { rotular } from "../utils/atividades";
 
-const todos = (await getCollection("projetos")).sort(
-    (a, b) => a.data.ordem - b.data.ordem,
+const ads = rotular(await getCollection("projetos")).filter(
+    (i) => i.projeto.data.tipo === "AD" && i.projeto.data.imagemFinal,
 );
-const ads = todos.filter((p) => p.data.tipo === "AD");
-const foruns = todos.filter((p) => p.data.tipo === "Fórum");
+
+// Posição de cada peça no mosaico, pelo nome do arquivo .md
+const tiles: Record<string, { caixa: string; pos: string }> = {
+    "infografico-movimentos": {
+        caixa: "col-span-2 h-72 md:col-span-3 md:row-span-2 md:h-auto",
+        pos: "object-top",
+    },
+    "painel-semantico-traco-e-codigo": {
+        caixa: "col-span-2 aspect-video md:col-span-9 md:aspect-auto",
+        pos: "object-center",
+    },
+    "poster-informativo-proporcao": {
+        caixa: "aspect-[3/4] md:col-span-5 md:col-start-4 md:aspect-auto",
+        pos: "object-top",
+    },
+    "flyer-ifmaker": {
+        caixa: "aspect-[3/4] md:col-span-4 md:aspect-auto",
+        pos: "object-top",
+    },
+};
 ---
 
-<Base titulo="Portfólio de Design Gráfico · Lucas Batista Nunes">
-    <header class="border-b border-tinta pb-10">
-        <p class="font-mono text-sm">Portfólio · Design Gráfico</p>
-        <h1 class="font-display text-5xl md:text-7xl font-bold mt-3">
-            Lucas Batista Nunes
+<Base>
+    <header class="mb-8">
+        <p class="font-mono text-sm">{site.titulo}</p>
+        <h1 class="font-display mt-2 text-4xl font-bold md:text-6xl">
+            {site.nome}
         </h1>
         <p class="mt-4 max-w-xl">
-            Trabalhos da disciplina de Design Gráfico: flyer, pôster,
-            infográfico e painel semântico, cada um com premissa e
-            justificativa.
+            Quatro peças da disciplina de Design Gráfico. Clique em uma delas
+            para ver a premissa e a justificativa.
         </p>
     </header>
 
-    <section class="mt-12">
-        <h2 class="font-mono text-sm uppercase">Atividades de design</h2>
-        <div class="grid sm:grid-cols-2 gap-8 mt-6">
-            {ads.map((p) => (
-                <a href={`/projetos/${p.id}`} class="group block">
-                    {p.data.imagemFinal && (
-                        <Image
-                            src={p.data.imagemFinal}
-                            alt={p.data.titulo}
-                            class="aspect-[4/3] w-full object-cover object-top bg-neutro"
-                        />
-                    )}
-                    <p class="font-mono text-xs mt-3">{p.data.formato}</p>
-                    <h3 class="font-display text-2xl font-bold mt-1 group-hover:text-acento">
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-12 md:grid-rows-[22rem_20rem]">
+        {ads.map(({ projeto: p, rotulo }) => (
+            <a
+                href={url(`projetos/${p.id}`)}
+                class={`group relative block overflow-hidden bg-neutro ${tiles[p.id]?.caixa ?? ""}`}
+            >
+                <Image
+                    src={p.data.imagemFinal!}
+                    alt=""
+                    class={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100 ${tiles[p.id]?.pos ?? ""}`}
+                />
+                <span class="absolute inset-x-0 bottom-0 bg-tinta/90 px-3 py-2 font-mono text-xs text-papel">
+                    <span class="block opacity-80">
+                        {rotulo} · {p.data.formato}
+                    </span>
+                    <span class="font-display line-clamp-3 block text-base font-bold">
                         {p.data.titulo}
-                    </h3>
-                    <p class="mt-1 text-sm">{p.data.resumo}</p>
-                </a>
-            ))}
-        </div>
-    </section>
+                    </span>
+                </span>
+            </a>
+        ))}
+    </div>
 
-    {foruns.length > 0 && (
-        <section class="mt-16">
-            <h2 class="font-mono text-sm uppercase">Fóruns</h2>
-            <ul class="mt-6 divide-y divide-tinta border-y border-tinta">
-                {foruns.map((p) => (
-                    <li>
-                        <a
-                            href={`/projetos/${p.id}`}
-                            class="flex justify-between gap-6 py-4 hover:text-acento"
-                        >
-                            <span class="font-display text-xl font-bold">
-                                {p.data.titulo}
-                            </span>
-                            <span class="text-sm self-center">
-                                {p.data.resumo}
-                            </span>
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        </section>
-    )}
-
-    <footer class="mt-20 border-t border-tinta pt-6 font-mono text-xs">
-        Feito com Astro e Tailwind · Design Gráfico
-    </footer>
+    <p class="mt-8 font-mono text-sm">
+        <a href={url("atividades")} class="underline">
+            Ver todas as atividades, incluindo os fóruns →
+        </a>
+    </p>
 </Base>

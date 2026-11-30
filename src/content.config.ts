@@ -16,6 +16,7 @@ const projetos = defineCollection({
             imagemFinal: image().optional(),
             processo: z.array(image()).default([]),
             pdf: z.string().optional(),     // caminho em /public, para download
+            downloads: z.array(z.object({ rotulo: z.string(), arquivo: z.string() })).default([]),
         }),
 });
 

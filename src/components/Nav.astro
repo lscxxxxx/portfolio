@@ -1,0 +1,102 @@
+---
+import { getCollection } from "astro:content";
+import Icone from "./Icone.astro";
+import { url } from "../utils/url";
+import { site } from "../data/site";
+import { rotular } from "../utils/atividades";
+
+const itens = rotular(await getCollection("projetos"));
+
+const norm = (s: string) => s.replace(/\/$/, "") || "/";
+const atual = norm(Astro.url.pathname);
+const igual = (caminho: string) => atual === norm(url(caminho));
+const dentro = (caminho: string) =>
+    atual.startsWith(norm(url(caminho)) + "/");
+
+const principais = [
+    { rotulo: "Início", caminho: "", icone: "inicio", ativo: igual("") },
+    {
+        rotulo: "Atividades",
+        caminho: "atividades",
+        icone: "atividades",
+        ativo: igual("atividades") || dentro("projetos"),
+    },
+    { rotulo: "Sobre", caminho: "sobre", icone: "sobre", ativo: igual("sobre") },
+    { rotulo: "Contato", caminho: "contato", icone: "contato", ativo: igual("contato") },
+];
+---
+
+<!-- Menu lateral (computador) -->
+<aside
+    class="hidden md:flex md:flex-col gap-8 w-64 shrink-0 sticky top-0 h-screen overflow-y-auto border-r border-tinta px-6 py-10"
+>
+    <a href={url("")} class="font-display text-xl font-bold leading-tight">
+        {site.nome}
+        <span class="block font-mono text-xs font-normal mt-1">{site.titulo}</span>
+    </a>
+
+    <nav aria-label="Menu principal">
+        <ul class="space-y-1 font-mono text-sm">
+            {principais.map((i) => (
+                <li>
+                    <a
+                        href={url(i.caminho)}
+                        aria-current={i.ativo ? "page" : undefined}
+                        class:list={[
+                            "flex items-center gap-2 border-l-4 py-1 pl-3",
+                            i.ativo ? "border-acento font-semibold" : "border-transparent hover:border-neutro",
+                        ]}
+                    >
+                        <Icone nome={i.icone} size={16} />
+                        {i.rotulo}
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+
+    <nav aria-label="Atividades">
+        <p class="font-mono text-xs uppercase mb-2">Atividades</p>
+        <ul class="space-y-2 text-sm">
+            {itens.map(({ projeto: p, rotulo }) => (
+                <li>
+                    <a
+                        href={url(`projetos/${p.id}`)}
+                        aria-current={igual(`projetos/${p.id}`) ? "page" : undefined}
+                        class:list={[
+                            "flex gap-2",
+                            igual(`projetos/${p.id}`) && "font-semibold underline",
+                        ]}
+                    >
+                        <span class="shrink-0 pt-0.5 font-mono text-xs">{rotulo}</span>
+                        <span>{p.data.titulo}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+</aside>
+
+<!-- Menu inferior (celular) -->
+<nav
+    aria-label="Menu principal"
+    class="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-tinta bg-papel pb-[env(safe-area-inset-bottom)]"
+>
+    <ul class="grid grid-cols-4">
+        {principais.map((i) => (
+            <li>
+                <a
+                    href={url(i.caminho)}
+                    aria-current={i.ativo ? "page" : undefined}
+                    class:list={[
+                        "flex flex-col items-center gap-1 border-t-4 py-3 font-mono text-xs",
+                        i.ativo ? "border-acento font-semibold" : "border-transparent",
+                    ]}
+                >
+                    <Icone nome={i.icone} size={20} />
+                    {i.rotulo}
+                </a>
+            </li>
+        ))}
+    </ul>
+</nav>

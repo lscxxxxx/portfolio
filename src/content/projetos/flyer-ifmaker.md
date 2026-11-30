@@ -9,6 +9,13 @@ principios: ["Proximidade", "Alinhamento", "Repetição", "Contraste", "Forma", 
 imagemFinal: "../../assets/projetos/flyer-ifmaker.png"
 # processo: ["../../assets/projetos/flyer-ifmaker-v1.png"]
 pdf: "/pdfs/flyer-ifmaker.pdf"
+links:
+  - rotulo: "Site do Lab IFMaker"
+    url: "http://www.antigo.camboriu.ifc.edu.br/labifmaker/sobre/"
+  - rotulo: "Logo do IFMaker"
+    url: "http://www.antigo.camboriu.ifc.edu.br/wp-content/uploads/2021/10/IFMaker-scaled.jpg"
+  - rotulo: "Manual da logo (PDF)"
+    url: "http://www.antigo.camboriu.ifc.edu.br/wp-content/uploads/2021/10/logos-IFMaker.pdf"
 ---
 
 **Conceito.** O flyer anuncia o laboratório para toda a comunidade acadêmica, não só para quem já conhece o tema. Professores elaboram e guiam as atividades, mas os alunos são os mais afetados, então o título fala direto com quem lê: "Sua ideia ganha forma aqui." A estética Cultura Maker/DIY está no fundo de papel amassado, nas fitas adesivas laranjas dos cantos, nas ferramentas ilustradas (serra, martelo, chave de fenda) e na logo feita com ferramentas. Tudo traduz o *learning by doing*: aprender fazendo, com as próprias mãos.

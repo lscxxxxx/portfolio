@@ -1,13 +1,30 @@
 ---
 import "../styles/global.css";
-const { titulo = "Portfólio de Design Gráfico" } = Astro.props;
+import Nav from "../components/Nav.astro";
+import { site } from "../data/site";
+import { url } from "../utils/url";
+
+interface Props {
+    titulo?: string;
+    descricao?: string;
+}
+const {
+    titulo = `${site.titulo} · ${site.nome}`,
+    descricao = `Portfólio de design gráfico de ${site.nome}.`,
+} = Astro.props;
+const ano = new Date().getFullYear();
 ---
 
 <!doctype html>
 <html lang="pt-BR">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta name="description" content={descricao} />
+        <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
         <title>{titulo}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,7 +33,30 @@ const { titulo = "Portfólio de Design Gráfico" } = Astro.props;
             rel="stylesheet"
         />
     </head>
-    <body class="mx-auto max-w-5xl px-6 py-10">
-        <slot />
+    <body class="min-h-screen md:flex">
+        <a
+            href="#conteudo"
+            class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-tinta focus:p-3 focus:text-papel"
+        >
+            Pular para o conteúdo
+        </a>
+
+        <Nav />
+
+        <div class="flex min-w-0 flex-1 flex-col">
+            <main
+                id="conteudo"
+                class="mx-auto w-full max-w-5xl flex-1 px-5 pt-8 pb-12 md:px-10 md:pt-12"
+            >
+                <slot />
+            </main>
+
+            <footer class="flex flex-col gap-1 bg-tinta px-5 py-4 pb-24 font-mono text-xs text-papel md:flex-row md:justify-between md:px-10 md:pb-4">
+                <span>
+                    © {ano} {site.nome}. Todos os direitos reservados.
+                </span>
+                <span>Feito com Astro e Tailwind</span>
+            </footer>
+        </div>
     </body>
 </html>
