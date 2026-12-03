@@ -23,6 +23,7 @@ figuras:
       - src: "../../assets/projetos/forum1-capa-piaui.png"
         alt: "Capa da revista piauí 237, com ilustração sobre vidro rachado em fundo azul-acinzentado"
         legenda: "Capa da piauí, edição 237"
+imagemFinal: "../../assets/projetos/miniatura-forum1.png"
 links:
   - rotulo: "Outdoor McDonald's, Amarante"
     url: "https://pt.linkedin.com/posts/in%C3%AAsteixeira_hoje-vi-o-outdoor-do-novo-mcdonalds-que-activity-7406466989919055874-ksza"

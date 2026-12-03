@@ -5,6 +5,7 @@ formato: "Fórum · Remoção de fundo"
 ordem: 3
 resumo: "Retrato editado no PicWish: do original ao recorte sem fundo."
 premissa: "Escolher uma imagem de banco gratuito ou própria, editá-la removendo o fundo com uma ferramenta à escolha e mostrar o antes, o programa em uso e o resultado final."
+imagemFinal: "../../assets/projetos/miniatura-forum2.gif"
 links:
   - rotulo: "Imagem original (Pixabay)"
     url: "https://pixabay.com/pt/photos/retrato-menina-modelo-ao-ar-livre-10258342/"

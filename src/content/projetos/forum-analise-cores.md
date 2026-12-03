@@ -28,6 +28,7 @@ figuras:
       - { nome: "Azul", hex: "#0033FF" }
       - { nome: "Laranja", hex: "#FF8A16" }
       - { nome: "Branco", hex: "#FFFFFF" }
+imagemFinal: "../../assets/projetos/miniatura-forum3.gif"
 links:
   - rotulo: "Manual da marca Banco do Brasil"
     url: "https://www.bb.com.br/docs/portal/dimac/Manual-da-Marca-Banco-do-Brasil.pdf"

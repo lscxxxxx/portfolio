@@ -1,7 +1,7 @@
 ---
 titulo: "Proporção Áurea × Regra dos Terços"
 tipo: "AD"
-formato: "A4 · Pôster informativo (PDF)"
+formato: "Pôster informativo · A4"
 ordem: 5
 resumo: "Dois jeitos de organizar o olhar: a espiral áurea sobreposta à grade dos terços."
 premissa: "Produzir um pôster informativo em A4, para impressão, trazendo um ou mais princípios estudados na unidade (definição, imagem e título), nos moldes do exemplo dado. Escolhi dois sistemas de proporção, a proporção áurea e a regra dos terços, e os apresentei sobrepostos no mesmo diagrama."

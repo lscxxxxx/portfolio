@@ -9,8 +9,8 @@ principios: ["Proximidade", "Contraste", "Espaço"]
 imagemFinal: "../../assets/projetos/painel-semantico-traco-e-codigo.png"
 pdf: "/pdfs/painel-semantico-traco-e-codigo.pdf"
 downloads:
-  - rotulo: "Baixar apresentação (PPTX)"
-    arquivo: "/pptx/ad2-traco-e-codigo.pptx"
+  - rotulo: "Baixar apresentação"
+    arquivo: "/pdfs/ad2-traco-e-codigo.pdf"
 ---
 
 **A marca.** A Traço & Código nasceu para tirar as ideias do papel de um pequeno empreendedor e levá-las para o meio digital. O nome junta as duas metades do trabalho: o traço, do design, e o código, do desenvolvimento. Ela oferece identidade visual, site e automações para pequenos negócios, e o público é o micro e pequeno empreendedor que quer estar bem online sem complicação técnica.
